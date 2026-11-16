@@ -1,0 +1,4 @@
+*:Zone.Identifier
+*.zip
+target/
+.env
