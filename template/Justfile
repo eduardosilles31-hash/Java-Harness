@@ -6,9 +6,9 @@ default:
 fmt:
     ./mvnw spotless:apply
 
-# Verifies format and style rules
+# Verifies format and style rules (Spotless + SpotBugs)
 lint:
-    ./mvnw spotless:check
+    ./mvnw spotless:check spotbugs:check
 
 # Run the unit and architecture tests   
 test:
