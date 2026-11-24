@@ -1,0 +1,31 @@
+# List all available commands
+default:
+    @just --list
+
+# Formats the Java code automatically (Spotless) 
+fmt:
+    ./mvnw spotless:apply
+
+# Verifies format and style rules
+lint:
+    ./mvnw spotless:check
+
+# Run the unit and architecture tests   
+test:
+    ./mvnw test
+
+# Execute all the quality evaluations (Compilation, Tests, ArchUnit and Spotless)
+check:
+    ./mvnw verify
+
+# Creates executable JAR (Without running tests)
+build:
+    ./mvnw package -DskipTests
+
+# Compiles Jar and run the application
+run: build
+    java -jar target/*.jar
+
+# Clean compiled files
+clean:
+    ./mvnw clean
