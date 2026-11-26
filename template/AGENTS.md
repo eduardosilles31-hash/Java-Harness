@@ -2,12 +2,15 @@
 
 This repository uses **Java 21** with **Maven Wrapper (`./mvnw`)** and **`just`** for task automation.
 
-## Required Commands
-Always use `just` (or `./mvnw`) — **never** use a global `mvn` installation:
+## Available Commands
+Always use `just` (or `./mvnw`) — **never** use a global `mvn` installation (run `just --list` to inspect all recipes):
 - `just fmt` — format Java code with Spotless.
+- `just lint` — run static checks and formatting verification.
 - `just test` — run JUnit 5 and ArchUnit tests.
 - `just check` — run all quality gates (`./mvnw verify`).
+- `just build` — build the executable JAR without running tests.
 - `just run` — build the executable JAR and run `Main`.
+- `just clean` — clean compiled files (`target/`).
 
 ## Project Architecture
 The codebase enforces a strict layered architecture (verified by `ArchitectureTest.java`):

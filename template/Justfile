@@ -29,3 +29,24 @@ run: build
 # Clean compiled files
 clean:
     ./mvnw clean
+
+# Build the isolated Sandbox in a Docker image
+sandbox-build:
+    docker build -t java-harness-sandbox:local -f .devcontainer/Dockerfile .
+
+# Run all validations (Spotless, ArchUnit, SpotBugs, JUnit, JaCoCo) inside of the isolated sandbox
+sandbox-check: sandbox-build
+    docker run --rm --memory=2g --cpus=2 \
+        -v "{{justfile_directory()}}:/workspace" \
+        -v harness-m2-cache:/home/ubuntu/.m2 \
+        java-harness-sandbox:local \
+        bash -c "just check"
+
+# Opens a interactive terminal inside the sandbox (With java, just, gitleaks e opencode)
+sandbox-shell: sandbox-build
+    docker run --rm -it --memory=2g --cpus=2 \
+        -v "{{justfile_directory()}}:/workspace" \
+        -v harness-m2-cache:/home/ubuntu/.m2 \
+        -v harness-opencode-data:/home/ubuntu/.local/share/opencode \
+        java-harness-sandbox:local \
+        bash

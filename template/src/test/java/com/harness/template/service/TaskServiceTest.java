@@ -23,72 +23,72 @@ class TaskServiceTest {
     }
 
     @Test
-    void deveCriarTarefaComIdGerado() {
-        Task created = service.create(new Task(null, "Estudar JUnit", "Testes puros", false));
+    void shouldCreateTaskWithGeneratedId() {
+        Task created = service.create(new Task(null, "Study JUnit", "Tests", false));
 
         assertNotNull(created.getId());
-        assertEquals("Estudar JUnit", created.getTitle());
-        assertEquals("Testes puros", created.getDescription());
+        assertEquals("Study JUnit", created.getTitle());
+        assertEquals("Tests", created.getDescription());
         assertFalse(created.isCompleted());
         assertEquals(1, service.findAll().size());
     }
 
     @Test
-    void deveListarTarefasCriadas() {
-        service.create(new Task(null, "Primeira", null, false));
-        service.create(new Task(null, "Segunda", null, true));
+    void shouldListCreatedTasks() {
+        service.create(new Task(null, "First", null, false));
+        service.create(new Task(null, "Second", null, true));
 
         List<Task> tasks = service.findAll();
 
         assertEquals(2, tasks.size());
-        assertEquals("Primeira", tasks.get(0).getTitle());
-        assertEquals("Segunda", tasks.get(1).getTitle());
+        assertEquals("First", tasks.get(0).getTitle());
+        assertEquals("Second", tasks.get(1).getTitle());
     }
 
     @Test
-    void deveProcurarTarefaPorId() {
-        Task created = service.create(new Task(null, "Procurar", "Por id", false));
+    void shouldFindTaskById() {
+        Task created = service.create(new Task(null, "Search", "By id", false));
 
         Task found = service.findById(created.getId());
 
         assertEquals(created.getId(), found.getId());
-        assertEquals("Procurar", found.getTitle());
+        assertEquals("Search", found.getTitle());
     }
 
     @Test
-    void deveFalharAoProcurarIdInexistente() {
+    void shouldFailToFindNonExistentId() {
         assertThrows(NoSuchElementException.class, () -> service.findById(999L));
     }
 
     @Test
-    void deveRejeitarTituloVazio() {
+    void shouldRejectEmptyTitle() {
         assertThrows(IllegalArgumentException.class, () -> service.create(new Task(null, "", null, false)));
         assertThrows(IllegalArgumentException.class, () -> service.create(new Task(null, "   ", null, false)));
     }
 
     @Test
-    void deveAtualizarTarefa() {
-        Task created = service.create(new Task(null, "Antes", "Descricao antiga", false));
+    void shouldUpdateTask() {
+        Task created = service.create(new Task(null, "Before", "Old", false));
 
-        Task updated = service.update(created.getId(), new Task(null, "Depois", "Descricao nova", true));
+        Task updated = service.update(created.getId(), new Task(null, "After", "New", true));
 
         assertEquals(created.getId(), updated.getId());
-        assertEquals("Depois", updated.getTitle());
-        assertEquals("Descricao nova", updated.getDescription());
+        assertEquals("After", updated.getTitle());
+        assertEquals("New", updated.getDescription());
         assertTrue(updated.isCompleted());
-        assertEquals("Depois", service.findById(created.getId()).getTitle());
+        assertEquals("After", service.findById(created.getId()).getTitle());
     }
 
     @Test
-    void deveFalharAoAtualizarTarefaInexistente() {
-        Task task = new Task(null, "Inexistente", null, false);
+    void shouldFailToUpdateNonExistentTask() {
+        Task task = new Task(null, "Nonexistent", null, false);
 
         assertThrows(NoSuchElementException.class, () -> service.update(999L, task));
     }
 
     @Test
-    void deveApagarTarefa() {
-        Task created = service.create(new Task(null, "Apagar", null, false));
+    void shouldDeleteTask() {
+        Task created = service.create(new Task(null, "Delete", null, false));
 
         service.delete(created.getId());
 
@@ -97,7 +97,7 @@ class TaskServiceTest {
     }
 
     @Test
-    void deveFalharAoApagarTarefaInexistente() {
+    void shouldFailToDeleteNonExistentTask() {
         assertThrows(NoSuchElementException.class, () -> service.delete(999L));
     }
 }

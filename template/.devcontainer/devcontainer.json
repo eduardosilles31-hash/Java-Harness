@@ -1,0 +1,25 @@
+{
+  "name": "Java 21 Agent Harness Sandbox",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "remoteUser": "ubuntu",
+  "runArgs": [
+    "--memory=2g",
+    "--cpus=2"
+  ],
+  "mounts": [
+    "source=harness-m2-cache,target=/home/ubuntu/.m2,type=volume",
+    "source=harness-opencode-data,target=/home/ubuntu/.local/share/opencode,type=volume"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    }
+  },
+  "postCreateCommand": "java -version && just --version && gitleaks version && opencode --version"
+}
