@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[pre-commit] Checking Java formatting (Spotless)..."
+./mvnw -q spotless:check
+
+if command -v gitleaks >/dev/null 2>&1; then
+    echo "[pre-commit] Scanning staged changes for secrets (Gitleaks)..."
+    gitleaks git --staged --no-banner --redact
+else
+    echo "[pre-commit] WARN: gitleaks not installed locally (will be checked in sandbox/CI)."
+fi

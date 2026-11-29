@@ -50,3 +50,23 @@ sandbox-shell: sandbox-build
         -v harness-opencode-data:/home/ubuntu/.local/share/opencode \
         java-harness-sandbox:local \
         bash
+
+# Verify if the enviroment (Java, Maven, Git, Gitleaks) is healthy
+doctor:
+    bash scripts/doctor.sh
+
+# Verify secrets with Gitleaks (Local files and Git history)
+secrets:
+    gitleaks dir . --no-banner --redact
+    @if [ -d .git ]; then gitleaks git --no-banner --redact; fi
+
+# Activates the Git hooks (.githooks) in this repository
+hooks-install:
+    git config core.hooksPath .githooks
+    chmod +x .githooks/* scripts/*.sh
+    @echo "Git hooks activated (.githooks)."
+
+# Create an isolated git worktree for a new agent task (ex: just task-new add-priority)
+task-new name:
+    git worktree add -b "feat/{{name}}" "../worktree-{{name}}"
+    @echo "Worktree criado em ../worktree-{{name}} (branch feat/{{name}})"

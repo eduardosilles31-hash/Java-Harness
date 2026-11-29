@@ -11,6 +11,8 @@ Always use `just` (or `./mvnw`) — **never** use a global `mvn` installation (r
 - `just build` — build the executable JAR without running tests.
 - `just run` — build the executable JAR and run `Main`.
 - `just clean` — clean compiled files (`target/`).
+- `just doctor` - verify if the enviroment (Java, Maven, Git, Gitleaks) is healthy
+- `just secrets` - scan files and git history for leaked secrets (Gitleaks).
 
 ## Project Architecture
 The codebase enforces a strict layered architecture (verified by `ArchitectureTest.java`):
@@ -24,10 +26,12 @@ The codebase enforces a strict layered architecture (verified by `ArchitectureTe
 2. Write JUnit 5 tests for any new logic added in `service/` or `domain/`.
 3. Do not use wildcard imports (`import ...*`) and remove unused imports.
 4. Never commit secrets, API keys, tokens, or `.env` files.
+5. Follow **Conventional Commits** for all commit messages (e.g., `feat:`, `fix:`, `test:`, `refactor:`, `docs:`, `chore:`).
 
 ## Definition of Done
 Before finishing any task, always run:
 1. `just fmt`
 2. `just check`
+3. `just secrets` (when inside the sandbox/CI)
 
 Only consider a task complete when `just check` passes with zero errors.
