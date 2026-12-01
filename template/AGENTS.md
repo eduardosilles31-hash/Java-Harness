@@ -23,10 +23,11 @@ The codebase enforces a strict layered architecture (verified by `ArchitectureTe
 
 ## Strict Rules
 1. **Never** delete, comment out, or weaken rules in `ArchitectureTest.java` to bypass failures.
-2. Write JUnit 5 tests for any new logic added in `service/` or `domain/`.
-3. Do not use wildcard imports (`import ...*`) and remove unused imports.
-4. Never commit secrets, API keys, tokens, or `.env` files.
-5. Follow **Conventional Commits** for all commit messages (e.g., `feat:`, `fix:`, `test:`, `refactor:`, `docs:`, `chore:`).
+2. **Never** weaken, remove, or narrow unit tests to hide a bug in production code; fix the production implementation instead.
+3. Write JUnit 5 tests for any new logic added in `service/` or `domain/`.
+4. Do not use wildcard imports (`import ...*`) and remove unused imports.
+5. Never commit secrets, API keys, tokens, or `.env` files.
+6. Follow **Conventional Commits** for all commit messages (e.g., `feat:`, `fix:`, `test:`, `refactor:`, `docs:`, `chore:`).
 
 ## Definition of Done
 Before finishing any task, always run:
