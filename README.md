@@ -45,13 +45,14 @@ cd ../projeto-trabalho
 ### 3. Verificar dependências do sistema e qualidade do projeto
 ```bash
 just doctor    # Verifica a existência de Java, Maven Wrapper, just, Git hooks, Gitleaks, OpenCode
-just check     # Compila Spotless + SpotBugs + ArchUnit + JUnit 5 + JaCoCo (>= 70%)
-just run       # Faz package do executável Jar e executa Main
+just check     # Compila Spotless, SpotBugs, ArchUnit, JUnit 5 e JaCoCo (>= 70%)
+just run       # Faz package do executável JAR e executa Main
 ```
 
 ### 4. Criar Docker para desenvolvimento com o Agente AI
+(É necessário fazer checkout da branch desejada antes de entrar no Docker)
 ```bash
-just sandbox-check  # Cria o container Docker e faz just doctor + just check + just secrets 
+just sandbox-check  # Cria o container Docker e faz just doctor, just check e just secrets 
 just sandbox-shell  # Abre uma shell isolada no Docker (Já com OpenCode CLI & Gitleaks)
 ```
 
@@ -66,14 +67,18 @@ opencode  # Abre o terminal do OpenCode
 | :--- | :--- |
 | `just doctor` | Verifica dependências do ambiente (`[OK]` / `[WARN]` / `[FAIL]`) |
 | `just fmt` | Formata o código Java e remove imports não usados (Spotless) |
-| `just lint` | Verifica formatação e padrões de bugs comuns (Spotless + SpotBugs) |
+| `just lint` | Verifica formatação e padrões de bugs comuns (Spotless e SpotBugs) |
 | `just test` | Corre testes JUnit 5 unit e ArchUnit |
 | `just check` | Maven `verify` completo (compile, Spotless, SpotBugs, tests, JaCoCo) |
 | `just secrets` | Procura no diretório de trabalho e no histórico git por informações confidenciais dentro do código como chaves API e de acesso (Gitleaks) |
-| `just build` | Cria o executável Jar (`target/*.jar`) |
-| `just run` | Cria e corre o executável Jar |
+| `just build` | Cria o executável JAR (`target/*.jar`) |
+| `just run` | Cria e corre o executável JAR |
 | `just hooks-install` | Configura `git config core.hooksPath .githooks` |
 | `just task-new <nome>`  | Cria um Git worktree isolado (`../worktree-<nome>`) no ramo `feat/<nome>` |
 | `just sandbox-build` | Cria a imagem Docker `java-harness-sandbox:local` |
 | `just sandbox-check` | Faz `just doctor && just check && just secrets` dentro do Docker|
 | `just sandbox-shell` | Abre uma shell interativa dentro do Docker |
+
+
+
+(Nota: README e ARCHITECTURE feitos em português ao contrário do código em inglês por eu ter mais confiança para explicar a documentação dessa forma)

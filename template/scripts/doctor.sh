@@ -50,7 +50,7 @@ else
     fail "Git not found"
 fi
 
-# 5. Gitleaks (Mandatory at sandbox/CI, Optional at host)
+# 5. Gitleaks (Obrigatório na sandbox/CI, opcional no host)
 if command -v gitleaks >/dev/null 2>&1; then
     ok "Gitleaks $(gitleaks version 2>/dev/null || echo 'installed')"
 else
